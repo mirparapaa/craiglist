@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Craigslist Malaysia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .services-chatbot {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .chatbot-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+        }
+        
+        .chatbot-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .chatbot-body {
+            padding: 20px;
+        }
+        
+        .language-select {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .lang-btn {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .chat-window {
+            height: 300px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 15px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            background-color: var(--light-gray);
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 15px 15px 15px 5px;
+            align-self: flex-start;
+            border: 1px solid var(--border);
+        }
+        
+        .message-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .message-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+        
+        .send-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            background-color: rgba(90, 45, 129, 0.1);
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+        }
+        
+        .career-fair {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            border-left: 5px solid var(--accent);
+        }
+        
+        .career-fair h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .fair-details {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .fair-date {
+            background-color: rgba(90, 45, 129, 0.1);
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .fair-details {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-select {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="logo">CRAIGS<span>LIST</span> MALAYSIA</div>
+                <div class="auth-buttons">
+                    <a href="signin.html" class="btn btn-outline">LOGIN</a>
+                    <a href="create_list.php" class="btn btn-primary">CREATE LIST</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-nav container">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+ <li>
+                    <a href="#" id="categoryLink">CATEGORY</a>
+                    <div class="category-dropdown">
+                        <a href="housing.php">
+                            <i class="fas fa-home"></i> HOUSING
+                        </a>
+                        <a href="jobs.php" >
+                            <i class="fas fa-briefcase"></i> JOBS
+                        </a>
+                        <a href="community.html">
+                            <i class="fas fa-users"></i> COMMUNITY
+                        </a>
+                        <a href="services.html"class="active">
+                            <i class="fas fa-concierge-bell"></i> SERVICES
+                        </a>
+                        <a href="promotion.php">
+                            <i class="fas fa-tags"></i> PROMOTION
+                        </a>
+                    </div>
+                </li>
+                
+                <li><a href="contact.html">CONTACT US</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-content">
+            <div class="page-header">
+                <h1>SERVICES</h1>
+                <p>Find professional services, career help, and more</p>
+            </div>
+            
+            <div class="services-chatbot">
+                <div class="chatbot-header">
+                    <h3>APA YANG BOLEH SAYA BANTU?</h3>
+                    <p>User guide on effectively using this chatbot.</p>
+                </div>
+                <div class="chatbot-body">
+                    <div class="language-select">
+                        <button class="lang-btn active">Bahasa Malaysia</button>
+                        <button class="lang-btn">English</button>
+                    </div>
+                    
+                    <div class="chat-window" id="chatWindow">
+                        <div class="message bot-message">
+                            <p>Selamat datang. Hai, saya Hanna sedia membantu.<br>
+                            Greetings from us. Hi, Hanna here ready to assist you.</p>
+                            <p>Sila buat pilihan Bahasa<br>
+                            Please Select the Preferred Language.</p>
+                            <p><small>Fri 2:50 PM</small></p>
+                        </div>
+                    </div>
+                    
+                    <div class="message-input">
+                        <input type="text" placeholder="Type your message" id="chatInput">
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="career-fair">
+                <h3>CAREER FAIRS - GET HIRED NOW</h3>
+                <div class="fair-details">
+                    <div class="fair-date">
+                        <strong>04.01.2025</strong><br>
+                        08:00 - 17:00
+                    </div>
+                    <div>
+                        <h4>KRU RESTORAN - TEMUDUGA TERBUKA BERSAMA TEXAS CHICKEN</h4>
+                        <p>GALERI PRESINT 14, PUTRAJAYA</p>
+                    </div>
+                </div>
+                <p>Join our open interview session for various positions in restaurant management and service.</p>
+                <a href="https://myfuturejobs.gov.my/careerfair/" class="btn btn-primary">Register Now</a>
+            </div>
+            
+            <h2 class="section-title">Explore Your Talents - Training Programs</h2>
+            <p>MYFutureJobs offers re-skilling and up-skilling programmes to address skill gaps, boost employability, and prevent long-term unemployment.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Microsoft Office Courses</h3>
+                    <p>Word, Excel & PowerPoint training for beginners to advanced users.</p>
+                    <a href="https://www.microsoft.com/en/microsoft-learn" class="btn btn-outline">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Digital Marketing for IR 4.0</h3>
+                    <p>Certificate in Digital Marketing for Industry Revolution 4.0 (Online).</p>
+                    <a href="https://digitalmarketinginstitute.com/" class="btn btn-outline">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fab fa-facebook"></i>
+                    </div>
+                    <h3>Facebook Marketing</h3>
+                    <p>Facebook Marketing Courses & Sales Page Development training.</p>
+                    <a href="https://www.facebook.com/business/learn" class="btn btn-outline">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Project Management</h3>
+                    <p>Certificate in Project Management (CIPM) for professionals.</p>
+                    <a href="https://www.edx.org/learn/project-management" class="btn btn-outline">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Digital Marketing for SME</h3>
+                    <p>Digital Marketing training specifically for Small & Medium Enterprises.</p>
+                    <a href="https://academy.hubspot.com/courses/digital-marketing" class="btn btn-outline">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>SEO Specialist Training</h3>
+                    <p>Search Engine Optimization training for digital marketers.</p>
+                    <a href="https://moz.com/learn/seo" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">CRAIGS<span>LIST</span></div>
+                    <p>Connecting buyers, sellers, and everything in between in Malaysia since 2023.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>About us</h3>
+                    <ul class="footer-links">
+                        <li><a href="../about.html">Company Info</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">User Guide</a></li>
+                        <li><a href="../contact.html">Contact Us</a></li>
+                        <li><a href="#">Report Problem</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Craigslist Malaysia. All rights reserved. "Connecting Buyers, Sellers and Everything in Between"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const chatWindow = document.getElementById('chatWindow');
+            
+            if (input.value.trim() !== '') {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'message';
+                userMessage.style.marginLeft = 'auto';
+                userMessage.innerHTML = `
+                    <div style="background-color: var(--primary); color: white; padding: 10px 15px; border-radius: 15px 15px 5px 15px;">
+                        ${input.value}
+                    </div>
+                `;
+                chatWindow.appendChild(userMessage);
+                
+                // Add bot response
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'message bot-message';
+                    botMessage.innerHTML = `
+                        <p>Terima kasih untuk pertanyaan anda. Untuk bantuan lebih lanjut, sila hubungi kami di <strong>contact@craigslist.my</strong> atau gunakan borang hubungan di halaman Contact Us.</p>
+                    `;
+                    chatWindow.appendChild(botMessage);
+                    chatWindow.scrollTop = chatWindow.scrollHeight;
+                }, 1000);
+                
+                input.value = '';
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+        }
+        
+        // Enter key support for chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

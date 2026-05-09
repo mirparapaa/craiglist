@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craigslist Malaysia - Connecting Buyers, Sellers and Everything in Between</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+   
+<header>
+    <div class="top-header">
+        <div class="container">
+            <div class="logo">CRAIGS<span>LIST</span> MALAYSIA</div>
+            <div class="auth-buttons">
+                <a href="signin.html" class="btn btn-primary">LOGIN</a>
+                <a href="create_list.php" class="btn btn-primary">CREATE LIST</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-nav container">
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            
+            <!-- CATEGORY with dropdown -->
+            <li>
+                <a href="#" id="categoryLink">CATEGORY</a>
+                <div class="category-dropdown">
+                    <a href="housing.php">
+                        <i class="fas fa-home"></i> HOUSING
+                    </a>
+                    <a href="jobs.php">
+                        <i class="fas fa-briefcase"></i> JOBS
+                    </a>
+                    <a href="community.html">
+                        <i class="fas fa-users"></i> COMMUNITY
+                    </a>
+                    <a href="services.html">
+                        <i class="fas fa-concierge-bell"></i> SERVICES
+                    </a>
+                    <a href="promotion.php">
+                        <i class="fas fa-tags"></i> PROMOTION
+                    </a>
+                </div>
+            </li>
+            
+            <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+    </div>
+</header>
+        
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Connecting Buyers, Sellers and Everything in Between</h1>
+            <p>Your local marketplace for everything. Find jobs, housing, goods, services, and community connections in Malaysia.</p>
+            <a href="create_list.html" class="btn btn-primary btn-large">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-content">
+            <div class="home-categories">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Housing</h3>
+                        <p>Apartments, houses, rooms for rent & sale</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Jobs</h3>
+                        <p>Full-time, part-time, freelance jobs</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Community</h3>
+                        <p>Events, activities, local news</p>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <div class="category-info">
+                        <h3>Services</h3>
+                        <p>Professional & personal services</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recent-listings">
+                <h2 class="section-title">Recently Reviewed</h2>
+                <div class="listings-grid">
+                    <div class="listing-card">
+                        <div class="listing-img" style="background-image: url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="listing-info">
+                            <h3 class="listing-title">Taman Parkland Bungalow</h3>
+                            <p class="listing-price">RM 984,300</p>
+                            <p class="listing-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Double Storey Bungalow (50 x 90)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="listing-card">
+                        <div class="listing-img" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="listing-info">
+                            <h3 class="listing-title">Marketing Manager Position</h3>
+                            <p class="listing-price">RM 8,000/month</p>
+                            <p class="listing-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Fifty Sdn. Bhd. - Full Time
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="listing-card">
+                        <div class="listing-img" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60');"></div>
+                        <div class="listing-info">
+                            <h3 class="listing-title">Beauty Therapist</h3>
+                            <p class="listing-price">Negotiable Salary</p>
+                            <p class="listing-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Clique Clinic - Full Time
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="promo-highlight">
+                <h2 class="section-title">Best Deals</h2>
+                <div class="promo-card">
+                    <div class="promo-badge">60% OFF</div>
+                    <div class="promo-img" style="background-image: url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="promo-info">
+                        <h3 class="promo-title">Bungalow House Mersing</h3>
+                        <p class="promo-price">RM 479,000 <span class="original-price">RM 576,000</span></p>
+                        <p class="promo-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Mersing, Johor
+                        </p>
+                        <p>Luxury bungalow with sea view, 4 bedrooms, 3 bathrooms, fully furnished.</p>
+                        <a href="promotion.html" class="btn btn-primary">View Deal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">CRAIGS<span>LIST</span></div>
+                    <p>Connecting buyers, sellers, and everything in between in Malaysia since 2023.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>About us</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Company Info</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">User Guide</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Report Problem</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Craigslist Malaysia. All rights reserved. "Connecting Buyers, Sellers and Everything in Between"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

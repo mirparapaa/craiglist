@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Craigslist Malaysia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .about-hero {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .about-hero h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .mission-card, .vision-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .mission-card i, .vision-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .team-section {
+            margin-bottom: 40px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--border);
+            margin: 0 auto 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .stats-section {
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background-color: var(--primary);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            width: 50%;
+            padding: 20px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid white;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-right: 10px solid white;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: 0;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -80px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -80px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .value-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 992px) {
+            .mission-vision, .team-grid, .stats-grid, .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-year {
+                left: 10px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+                border-right: 10px solid white;
+                border-left: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mission-vision, .team-grid, .stats-grid, .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="logo">CRAIGS<span>LIST</span> MALAYSIA</div>
+                <div class="auth-buttons">
+                    <a href="signin.html" class="btn btn-primary">LOGIN</a>
+                    <a href="create_list.php" class="btn btn-primary">CREATE LIST</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-nav container">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+             <ul class="nav-links">
+            <li><a href="index.html" >HOME</a></li>
+            <li><a href="about.html"class="active">ABOUT</a></li>
+            
+            <!-- CATEGORY with dropdown -->
+            <li>
+                <a href="#" id="categoryLink">CATEGORY</a>
+                <div class="category-dropdown">
+                    <a href="housing.php">
+                        <i class="fas fa-home"></i> HOUSING
+                    </a>
+                    <a href="jobs.php">
+                        <i class="fas fa-briefcase"></i> JOBS
+                    </a>
+                    <a href="community.html">
+                        <i class="fas fa-users"></i> COMMUNITY
+                    </a>
+                    <a href="services.html">
+                        <i class="fas fa-concierge-bell"></i> SERVICES
+                    </a>
+                    <a href="promotion.php">
+                        <i class="fas fa-tags"></i> PROMOTION
+                    </a>
+                </div>
+            </li>
+            
+            <li><a href="contact.html">CONTACT US</a></li>
+        </ul>
+    </div>
+</header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-content">
+            <div class="about-content">
+                <div class="about-hero">
+                    <h1>About Craigslist Malaysia</h1>
+                    <p class="hero-slogan">"Connecting Buyers, Sellers and Everything in Between"</p>
+                    <p>Your trusted local marketplace serving communities across Malaysia since 2020</p>
+                </div>
+                
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h2>Our Mission</h2>
+                        <p>To create the most trusted and user-friendly online marketplace in Malaysia, connecting people in local communities for commerce, employment, housing, and services in a safe and accessible environment.</p>
+                    </div>
+                    
+                    <div class="vision-card">
+                        <i class="fas fa-eye"></i>
+                        <h2>Our Vision</h2>
+                        <p>To be Malaysia's leading digital platform that empowers individuals and small businesses by facilitating meaningful connections and economic opportunities in every community across the nation.</p>
+                    </div>
+                </div>
+                
+                <div class="stats-section">
+                    <h2 style="text-align: center; margin-bottom: 30px; color: white;">Our Impact in Numbers</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h3>500K+</h3>
+                            <p>Active Users</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>2M+</h3>
+                            <p>Monthly Listings</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>16</h3>
+                            <p>States & Territories</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>98%</h3>
+                            <p>Satisfaction Rate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-section">
+                    <h2 class="section-title">Our Story</h2>
+                    <p>Craigslist Malaysia was founded in 2020 with a simple idea: to create a reliable online marketplace that serves the unique needs of Malaysian communities. What started as a small platform in Kuala Lumpur has grown to become a nationwide service connecting people across all 16 states and federal territories.</p>
+                    
+                    <p>We recognized that Malaysians needed a platform that was easy to use, accessible to everyone, and focused on local communities. Unlike international platforms, we understand the local culture, business practices, and specific needs of Malaysian users.</p>
+                    
+                    <p>Today, Craigslist Malaysia serves over 500,000 active users monthly, facilitating millions of transactions and connections that help people find jobs, housing, goods, and services in their local communities.</p>
+                </div>
+                
+                <div class="timeline-section">
+                    <h2 class="section-title">Our Journey</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2020</div>
+                            <div class="timeline-content">
+                                <h3>Launch in Kuala Lumpur</h3>
+                                <p>Started as a local marketplace serving the Klang Valley with basic listing features for housing and jobs.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">2021</div>
+                            <div class="timeline-content">
+                                <h3>Expansion to Major Cities</h3>
+                                <p>Expanded services to Penang, Johor Bahru, and Kota Kinabalu. Introduced services and community categories.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">2022</div>
+                            <div class="timeline-content">
+                                <h3>Nationwide Coverage</h3>
+                                <p>Launched in all 16 states and federal territories. Introduced mobile-responsive design and mobile app.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">2023</div>
+                            <div class="timeline-content">
+                                <h3>Enhanced Features</h3>
+                                <p>Added verification system, chat functionality, and premium promotion features. Reached 500,000+ active users.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="values-section">
+                    <h2 class="section-title">Our Core Values</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Trust & Safety</h3>
+                            <p>We prioritize the safety and security of our community with verified accounts and reporting systems.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Community First</h3>
+                            <p>We believe in building strong local communities where neighbors can connect and support each other.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <i class="fas fa-handshake"></i>
+                            <h3>Accessibility</h3>
+                            <p>Our platform is free to use and accessible to everyone, regardless of background or technical skill.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Innovation</h3>
+                            <p>We continuously improve our platform to better serve the evolving needs of Malaysian users.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <i class="fas fa-globe-asia"></i>
+                            <h3>Local Focus</h3>
+                            <p>We understand and cater to the unique cultural and business practices of Malaysia.</p>
+                        </div>
+                        
+                        <div class="value-card">
+                            <i class="fas fa-heart"></i>
+                            <h3>Customer Support</h3>
+                            <p>We provide dedicated support in both Bahasa Malaysia and English to assist our users.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-section">
+                    <h2 class="section-title">Leadership Team</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3>Ahmad Faiz</h3>
+                            <p><strong>CEO & Founder</strong></p>
+                            <p>Former e-commerce executive with 15+ years experience in digital marketplaces.</p>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3>Sarah Lim</h3>
+                            <p><strong>Chief Operations Officer</strong></p>
+                            <p>Operations specialist focused on community engagement and user experience.</p>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-photo">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3>Raj Kumar</h3>
+                            <p><strong>Chief Technology Officer</strong></p>
+                            <p>Tech visionary with expertise in scalable platform development and security.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="community-section" style="background-color: var(--light-gray); padding: 30px; border-radius: 8px; margin-top: 40px;">
+                    <h2 class="section-title">Community Commitment</h2>
+                    <p>At Craigslist Malaysia, we believe in giving back to the communities we serve. We actively participate in:</p>
+                    <ul style="columns: 2; margin: 20px 0;">
+                        <li>Digital literacy programs for small businesses</li>
+                        <li>Job fairs and career counseling sessions</li>
+                        <li>Supporting local charity initiatives</li>
+                        <li>Environmental sustainability projects</li>
+                        <li>Entrepreneurship workshops</li>
+                        <li>Community safety awareness campaigns</li>
+                    </ul>
+                    <p>We're committed to not just being a platform, but a positive force in Malaysian society.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">CRAIGS<span>LIST</span></div>
+                    <p>Connecting buyers, sellers, and everything in between in Malaysia since 2020.</p>
+                    <p style="margin-top: 10px;">
+                        <i class="fas fa-envelope"></i> contact@craigslist.my<br>
+                        <i class="fas fa-phone"></i> +603-1234 5678<br>
+                        <i class="fas fa-map-marker-alt"></i> Kuala Lumpur, Malaysia
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>About us</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html" class="active">Company Info</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">User Guide</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Report Problem</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2020-2023 Craigslist Malaysia. All rights reserved. "Connecting Buyers, Sellers and Everything in Between"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

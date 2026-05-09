@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Craigslist Malaysia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-header h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-top: -10px;
+        }
+        
+        .forgot-password a {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .auth-divider {
+            text-align: center;
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: var(--border);
+        }
+        
+        .auth-divider span {
+            background-color: white;
+            padding: 0 15px;
+            color: var(--gray);
+        }
+        
+        .social-auth {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .social-btn.google:hover {
+            background-color: #f8f8f8;
+            border-color: #ccc;
+        }
+        
+        .social-btn.facebook {
+            background-color: #3b5998;
+            color: white;
+            border-color: #3b5998;
+        }
+        
+        .social-btn.facebook:hover {
+            background-color: #344e86;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray);
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body style="background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Login</h1>
+            <p>Welcome back! Please login to your account.</p>
+        </div>
+
+        <form class="auth-form" id="signin-form" action="login.php" method="POST">
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="e.g. ali@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Your Password</label>
+                <input type="password" id="password" name="password" placeholder="e.g. Ali123awesome" required>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary">LOGIN</button>
+
+            <div class="auth-divider"><span>OR</span></div>
+
+            <div class="social-auth">
+                <button type="button" class="social-btn google" onclick="signInWithGoogle()">
+                    <i class="fab fa-google"></i> Sign in with Google
+                </button>
+                <button type="button" class="social-btn facebook" onclick="signInWithFacebook()">
+                    <i class="fab fa-facebook"></i> Sign in with Facebook
+                </button>
+            </div>
+        </form>
+
+        
+    </div>
+
+    <script>
+        const form = document.getElementById('signin-form');
+
+        
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (email && password) {
+                alert('Sign in successful! Redirecting to dashboard...');
+                window.location.href = 'dashboard.php';
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        function forgotPassword() {
+            const email = prompt('Please enter your email address to reset password:');
+            if (email) {
+                alert(`Password reset instructions have been sent to ${email}`);
+            }
+        }
+
+        function signInWithGoogle() {
+            alert('Google sign in would be implemented here.');
+        }
+
+        function signInWithFacebook() {
+            alert('Facebook sign in would be implemented here.');
+        }
+
+        function showSignUp() {
+            alert('Sign up form would be shown here.');
+        }
+    </script>
+</body>

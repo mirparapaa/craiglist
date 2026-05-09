@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Craigslist Malaysia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .contact-detail:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-detail i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 5px;
+            min-width: 25px;
+        }
+        
+        .contact-detail h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .contact-methods {
+            margin-top: 30px;
+        }
+        
+        .method-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .method-card:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .method-card:hover i {
+            color: white;
+        }
+        
+        .method-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .faq-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 15px 20px;
+            background-color: var(--light-gray);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 300px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .contact-map {
+            margin-top: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .map-placeholder {
+            background-color: var(--light-gray);
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .contact-form,
+            .contact-info,
+            .faq-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="logo">CRAIGS<span>LIST</span> MALAYSIA</div>
+                <div class="auth-buttons">
+                    <a href="signin.html" class="btn btn-primary">LOGIN</a>
+                    <a href="create_list.php" class="btn btn-primary">CREATE LIST</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-nav container">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                
+                <!-- CATEGORY with dropdown -->
+                <li>
+                    <a href="#" id="categoryLink">CATEGORY</a>
+                    <div class="category-dropdown">
+                        <a href="housing.php">
+                            <i class="fas fa-home"></i> HOUSING
+                        </a>
+                        <a href="jobs.php">
+                            <i class="fas fa-briefcase"></i> JOBS
+                        </a>
+                        <a href="community.html">
+                            <i class="fas fa-users"></i> COMMUNITY
+                        </a>
+                        <a href="services.html">
+                            <i class="fas fa-concierge-bell"></i> SERVICES
+                        </a>
+                        <a href="promotion.php">
+                            <i class="fas fa-tags"></i> PROMOTION
+                        </a>
+                    </div>
+                </li>
+                
+                <li><a href="contact.html" class="active">CONTACT US</a></li>
+            </ul>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <div class="logo">CRAIGS<span>LIST</span></div>
+                <button onclick="toggleMobileMenu()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <ul class="mobile-menu-links">
+                <li><a href="../index.html" onclick="toggleMobileMenu()">HOME</a></li>
+                <li><a href="create_list.html" onclick="toggleMobileMenu()">CREATE LIST</a></li>
+                <li><a href="about.html" onclick="toggleMobileMenu()">ABOUT</a></li>
+                
+                
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-content">
+            <div class="page-header">
+                <h1>CONTACT US</h1>
+                <p>Get in touch with us. We're here to help!</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" required placeholder="Your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required placeholder="your@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="e.g. 012-345 6789">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="report">Report a Problem</option>
+                                <option value="listing">Listing Issues</option>
+                                <option value="business">Business Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" required placeholder="Please describe your inquiry in detail..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                    
+                    <div class="contact-methods">
+                        <h3>Other Ways to Contact Us</h3>
+                        <div class="form-row">
+                            <div class="method-card" onclick="openLiveChat()">
+                                <i class="fas fa-comment-dots"></i>
+                                <h4>Live Chat</h4>
+                                <p>Chat with our support team</p>
+                            </div>
+                            <div class="method-card" onclick="callSupport()">
+                                <i class="fas fa-phone"></i>
+                                <h4>Call Us</h4>
+                                <p>03-1234 5678</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Office Address</h4>
+                            <p>Craigslist Malaysia Sdn Bhd<br>
+                            Level 15, Menara KLCC<br>
+                            50088 Kuala Lumpur, Malaysia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone Numbers</h4>
+                            <p>Customer Support: 03-1234 5678<br>
+                            Business Hours: 9am - 6pm (Mon-Fri)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Addresses</h4>
+                            <p>General: contact@craigslist.my<br>
+                            Support: support@craigslist.my<br>
+                            Business: business@craigslist.my</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Operating Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+                            Saturday: 9:00 AM - 1:00 PM<br>
+                            Sunday & Public Holidays: Closed</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4>Follow Us</h4>
+                        <div style="display: flex; gap: 15px; margin-top: 15px;">
+                            <a href="#" class="social-icon" style="color: #3b5998;"><i class="fab fa-facebook fa-2x"></i></a>
+                            <a href="#" class="social-icon" style="color: #1da1f2;"><i class="fab fa-twitter fa-2x"></i></a>
+                            <a href="#" class="social-icon" style="color: #e1306c;"><i class="fab fa-instagram fa-2x"></i></a>
+                            <a href="#" class="social-icon" style="color: #0077b5;"><i class="fab fa-linkedin fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-map">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Our Location</h3>
+                    <p>Kuala Lumpur City Centre</p>
+                    <button class="btn btn-primary" style="margin-top: 20px;" onclick="openMap()">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </button>
+                </div>
+            </div>
+            
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                <p style="margin-bottom: 20px;">Find quick answers to common questions</p>
+                
+                <div class="faq-item" onclick="toggleFAQ(1)">
+                    <div class="faq-question">
+                        <span>How do I create a listing?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To create a listing, click on "CREATE LIST" in the navigation bar. Follow the step-by-step process to add details, upload images, set your price, and publish your listing. You'll need to verify your account via email or phone before publishing.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(2)">
+                    <div class="faq-question">
+                        <span>Is it free to post listings?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Basic listings are completely free. You can post items for sale, housing rentals, job listings, and services without any charges. We offer optional paid promotions to increase visibility of your listings.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(3)">
+                    <div class="faq-question">
+                        <span>How do I report inappropriate content?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Click the "Report Problem" link on any listing or use the "Report" button. You can also email us at report@craigslist.my with the listing URL and reason for reporting. We review all reports within 24 hours.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(4)">
+                    <div class="faq-question">
+                        <span>Can I edit or delete my listing?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can edit or delete your listings from your user dashboard. Log in to your account, go to "My Listings", and you'll see options to edit or delete each listing. Changes are reflected immediately.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(5)">
+                    <div class="faq-question">
+                        <span>What safety tips should I follow?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>1. Meet in public places for transactions<br>
+                        2. Bring a friend along if possible<br>
+                        3. Verify the item before payment<br>
+                        4. Use secure payment methods<br>
+                        5. Trust your instincts - if something feels wrong, walk away</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">CRAIGS<span>LIST</span></div>
+                    <p>Connecting buyers, sellers, and everything in between in Malaysia since 2023.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>About us</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Company Info</a></li>
+                        <li><a href="jobs.html">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">User Guide</a></li>
+                        <li><a href="contact.html" class="active">Contact Us</a></li>
+                        <li><a href="#">Report Problem</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Community Guidelines</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Craigslist Malaysia. All rights reserved. "Connecting Buyers, Sellers and Everything in Between"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Toggle mobile category dropdown
+        function toggleCategoryDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const dropdown = document.getElementById('mobileCategoryDropdown');
+            dropdown.classList.toggle('active');
+            
+            const allDropdowns = document.querySelectorAll('.mobile-category-dropdown');
+            allDropdowns.forEach(item => {
+                if (item !== dropdown && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            
+            if (name && email && subject) {
+                alert(`Thank you ${name}! Your message has been sent successfully.\nWe will respond to ${email} within 24 hours.`);
+                document.getElementById('contactForm').reset();
+            }
+        });
+
+        // FAQ toggle function
+        function toggleFAQ(index) {
+            const faqItem = document.querySelectorAll('.faq-item')[index - 1];
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked item if it was closed
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Contact methods functions
+        function openLiveChat() {
+            alert('Live chat would open here. In a real implementation, this would connect to a chat service.');
+        }
+
+        function callSupport() {
+            if (confirm('Call customer support at 03-1234 5678?')) {
+                window.location.href = 'tel:0312345678';
+            }
+        }
+
+        function openMap() {
+            const address = encodeURIComponent('Menara KLCC, Kuala Lumpur City Centre, 50088 Kuala Lumpur');
+            window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileCategoryDropdown = document.getElementById('mobileCategoryDropdown');
+            const categoryLink = event.target.closest('a[onclick*="toggleCategoryDropdown"]');
+            
+            if (mobileCategoryDropdown && mobileCategoryDropdown.classList.contains('active') && !categoryLink && !mobileCategoryDropdown.contains(event.target)) {
+                mobileCategoryDropdown.classList.remove('active');
+            }
+        });
+
+        // Initialize FAQ items
+        document.addEventListener('DOMContentLoaded', function() {
+            // Open first FAQ by default
+            document.querySelector('.faq-item').classList.add('active');
+        });
+    </script>
+</body>
+</html>

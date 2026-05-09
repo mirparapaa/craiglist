@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Craigslist Malaysia</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="logo">CRAIGS<span>LIST</span> MALAYSIA</div>
+                <div class="auth-buttons">
+                    <a href="signin.html" class="btn btn-primary">LOGIN</a>
+                    <a href="create_list.php" class="btn btn-primary">CREATE LIST</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-nav container">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+                <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+ <li>
+                    <a href="#" id="categoryLink">CATEGORY</a>
+                    <div class="category-dropdown">
+                        <a href="housing.php">
+                            <i class="fas fa-home"></i> HOUSING
+                        </a>
+                        <a href="jobs.php" >
+                            <i class="fas fa-briefcase"></i> JOBS
+                        </a>
+                        <a href="community.html" class="active">
+                            <i class="fas fa-users"></i> COMMUNITY
+                        </a>
+                        <a href="services.html">
+                            <i class="fas fa-concierge-bell"></i> SERVICES
+                        </a>
+                        <a href="promotion.php">
+                            <i class="fas fa-tags"></i> PROMOTION
+                        </a>
+                    </div>
+                </li>
+                
+                <li><a href="contact.html">CONTACT US</a></li>
+            </ul>
+        </div>      
+    </header>
+
+    <div class="container community-page">
+        <div class="community-header">
+            <h1><i class="fas fa-users"></i> COMMUNITY</h1>
+            <p>Connect, share, and discuss with other users</p>
+            
+            <!-- Create Post Button -->
+            <button class="btn-create-post" onclick="window.location.href='create-post.html?type=community'">
+                <i class="fas fa-plus"></i> Create Community Post
+            </button>
+        </div>
+        
+        <!-- Community Categories -->
+        <div class="community-categories">
+            <div class="category-tabs">
+                <button class="cat-tab active" data-category="all">All Discussions</button>
+                <button class="cat-tab" data-category="salary">Malaysian Salary Gap</button>
+                <button class="cat-tab" data-category="freshgrad">Fresh Grad Wajib Tahu</button>
+                <button class="cat-tab" data-category="mentors">Ask Mentors</button>
+                <button class="cat-tab" data-category="housing">Housing Tips</button>
+                <button class="cat-tab" data-category="jobs">Job Hunting</button>
+                <button class="cat-tab" data-category="services">Services Reviews</button>
+            </div>
+        </div>
+        
+        <!-- Community Posts -->
+        <div class="community-posts">
+            <!-- Post 1 -->
+            <div class="post-card" data-category="salary">
+                <div class="post-header">
+                    <div class="user-avatar">
+                        <img src="../images/user1.jpg" alt="Nur Laila Ahmad">
+                    </div>
+                    <div class="post-info">
+                        <h4>Nur Laila Ahmad</h4>
+                        <span class="post-meta">4d ago in Malaysian Salary Gap</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Haritu ada fresh grad datang interview buat kerja BUT PLOT TWIST dia islah...</p>
+                </div>
+                <div class="post-stats">
+                    <button class="stat-btn">
+                        <i class="fas fa-thumbs-up"></i> <span>47 likes</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-comment"></i> <span>79 comments</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-share"></i> <span>Share</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Post 2 -->
+            <div class="post-card" data-category="freshgrad">
+                <div class="post-header">
+                    <div class="user-avatar">
+                        <img src="../images/user2.jpg" alt="Nurareenda Iman">
+                    </div>
+                    <div class="post-info">
+                        <h4>Nurareenda Iman</h4>
+                        <span class="post-meta">4d ago in Fresh Grad Wajib Tahu</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p><strong>ALWAYS READ YOUR JOB OFFER CONTRACT! DO NOT SIMPLY ACCEPT UNTIL YOU THOROUGHLY UNDERSTAND THE WHOLE THING!!</strong> Sorry for the caps lock but just wanna remind you guys that it's SO important to understand every single clause in your job contract...</p>
+                </div>
+                <div class="post-stats">
+                    <button class="stat-btn">
+                        <i class="fas fa-thumbs-up"></i> <span>50 likes</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-comment"></i> <span>11 comments</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-share"></i> <span>Share</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Post 3 -->
+            <div class="post-card" data-category="freshgrad">
+                <div class="post-header">
+                    <div class="user-avatar">
+                        <img src="../images/user3.jpg" alt="Fatiha">
+                    </div>
+                    <div class="post-info">
+                        <h4>Fatiha</h4>
+                        <span class="post-meta">18d ago in Fresh Grad Wajib Tahu</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>I just joined this company about 3 months & during probation review, my boss mentioned few things that made me like huh??</p>
+                    <ul>
+                        <li><strong>Punctuality:</strong> Last clock in before 9:30am, so few times I clock in almost 9:30am. Usually I come around 9:15-9:20...</li>
+                        <li><strong>Task Completion:</strong> Expecting me to finish tasks faster even though I'm new...</li>
+                        <li><strong>Initiative:</strong> Want me to take more initiative without guidance...</li>
+                    </ul>
+                    <p>Is this normal during probation review? Help!</p>
+                </div>
+                <div class="post-stats">
+                    <button class="stat-btn">
+                        <i class="fas fa-thumbs-up"></i> <span>133 likes</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-comment"></i> <span>61 comments</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-share"></i> <span>Share</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Post 4 -->
+            <div class="post-card" data-category="mentors">
+                <div class="post-header">
+                    <div class="user-avatar">
+                        <img src="../images/user4.jpg" alt="Azinda Karim">
+                    </div>
+                    <div class="post-info">
+                        <h4>Azinda Karim</h4>
+                        <span class="post-meta">11d ago in Ask Mentors (Quick reply)</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Saya tak faham kenapa boss MASIH bagi saya buat kerja2 baru sedangkan saya DAH TENDER & last day saya islah pertengahan Jan 2025. Kenapa nak susahkan saya lagi??? Sy belum handover tapi tak ada orang nak ambil alih kerja saya...</p>
+                    <p>Patut ke saya teruskan kerja baru ni atau tolak? Dah tender pun mereka expect saya kerja macam biasa. Stress!</p>
+                </div>
+                <div class="post-stats">
+                    <button class="stat-btn">
+                        <i class="fas fa-thumbs-up"></i> <span>35 likes</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-comment"></i> <span>36 comments</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-share"></i> <span>Share</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Post 5 - User can create -->
+            <div class="post-card create-post">
+                <div class="create-post-header">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <input type="text" placeholder="Start a discussion..." id="newPostTitle">
+                </div>
+                <div class="create-post-content">
+                    <textarea placeholder="What would you like to discuss?" rows="3" id="newPostContent"></textarea>
+                    <div class="post-options">
+                        <button class="option-btn"><i class="fas fa-image"></i> Image</button>
+                        <button class="option-btn"><i class="fas fa-hashtag"></i> Category</button>
+                        <button class="option-btn"><i class="fas fa-smile"></i> Emoji</button>
+                        <button class="btn-post" onclick="createPost()">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar - Categories & Trending -->
+        <div class="community-sidebar">
+            <div class="sidebar-section">
+                <h3>Trending Topics</h3>
+                <ul class="trending-list">
+                    <li><a href="#">#SalaryNegotiation</a> <span>245 posts</span></li>
+                    <li><a href="#">#WFHProblems</a> <span>189 posts</span></li>
+                    <li><a href="#">#JobHunt2024</a> <span>167 posts</span></li>
+                    <li><a href="#">#RentalTips</a> <span>142 posts</span></li>
+                    <li><a href="#">#SideHustle</a> <span>128 posts</span></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Community Guidelines</h3>
+                <div class="guidelines">
+                    <p><i class="fas fa-check-circle"></i> Be respectful to all members</p>
+                    <p><i class="fas fa-check-circle"></i> No hate speech or discrimination</p>
+                    <p><i class="fas fa-check-circle"></i> No spam or self-promotion</p>
+                    <p><i class="fas fa-check-circle"></i> Keep discussions relevant</p>
+                    <p><i class="fas fa-check-circle"></i> Report inappropriate content</p>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Online Now</h3>
+                <div class="online-users">
+                    <div class="user-status">
+                        <span class="online-dot"></span>
+                        <span>Nur Laila (Active)</span>
+                    </div>
+                    <div class="user-status">
+                        <span class="online-dot"></span>
+                        <span>Ahmad (Active)</span>
+                    </div>
+                    <div class="user-status">
+                        <span class="online-dot"></span>
+                        <span>Fatiha (Active)</span>
+                    </div>
+                    <div class="user-status">
+                        <span class="online-dot"></span>
+                        <span>12 others online</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>CRAIGSLIST</h3>
+                    <ul>
+                        <li><a href="about.html">About us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">User Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="#">Report Problem</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Term of service</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Category filtering
+        document.querySelectorAll('.cat-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                const posts = document.querySelectorAll('.post-card:not(.create-post)');
+                
+                posts.forEach(post => {
+                    if (category === 'all' || post.dataset.category === category) {
+                        post.style.display = 'block';
+                    } else {
+                        post.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Like functionality
+        document.querySelectorAll('.stat-btn').forEach(btn => {
+            if (btn.querySelector('.fa-thumbs-up')) {
+                btn.addEventListener('click', function() {
+                    const likeText = this.querySelector('span');
+                    let likes = parseInt(likeText.textContent.split(' ')[0]);
+                    
+                    if (this.classList.contains('liked')) {
+                        likes--;
+                        this.classList.remove('liked');
+                        this.querySelector('i').style.color = '';
+                    } else {
+                        likes++;
+                        this.classList.add('liked');
+                        this.querySelector('i').style.color = 'var(--primary-color)';
+                    }
+                    
+                    likeText.textContent = `${likes} likes`;
+                });
+            }
+        });
+        
+        // Create new post
+        function createPost() {
+            const title = document.getElementById('newPostTitle').value;
+            const content = document.getElementById('newPostContent').value;
+            
+            if (!title || !content) {
+                alert('Please fill in both title and content');
+                return;
+            }
+            
+            const userEmail = localStorage.getItem('userEmail') || 'Anonymous';
+            const username = userEmail.split('@')[0];
+            
+            // Create new post element
+            const newPost = document.createElement('div');
+            newPost.className = 'post-card';
+            newPost.dataset.category = 'all';
+            
+            const currentTime = new Date().toLocaleDateString('en-MY', {
+                day: 'numeric',
+                month: 'short'
+            }) + ' ago';
+            
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="post-info">
+                        <h4>${username}</h4>
+                        <span class="post-meta">Just now</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <h4>${title}</h4>
+                    <p>${content}</p>
+                </div>
+                <div class="post-stats">
+                    <button class="stat-btn">
+                        <i class="fas fa-thumbs-up"></i> <span>0 likes</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-comment"></i> <span>0 comments</span>
+                    </button>
+                    <button class="stat-btn">
+                        <i class="fas fa-share"></i> <span>Share</span>
+                    </button>
+                </div>
+            `;
+            
+            // Insert before the create-post card
+            const createPostCard = document.querySelector('.create-post');
+            createPostCard.parentNode.insertBefore(newPost, createPostCard);
+            
+            // Clear form
+            document.getElementById('newPostTitle').value = '';
+            document.getElementById('newPostContent').value = '';
+            
+            // Add event listeners to new buttons
+            newPost.querySelector('.fa-thumbs-up').parentElement.addEventListener('click', function() {
+                const likeText = this.querySelector('span');
+                let likes = parseInt(likeText.textContent.split(' ')[0]);
+                
+                if (this.classList.contains('liked')) {
+                    likes--;
+                    this.classList.remove('liked');
+                    this.querySelector('i').style.color = '';
+                } else {
+                    likes++;
+                    this.classList.add('liked');
+                    this.querySelector('i').style.color = 'var(--primary-color)';
+                }
+                
+                likeText.textContent = `${likes} likes`;
+            });
+            
+            alert('Post created successfully!');
+        }
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
